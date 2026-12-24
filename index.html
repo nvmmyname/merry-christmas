@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050c1d" />
+  <meta name="description" content="A magical, realistic 3D Christmas special wish experience crafted by SaklinCodes Gifts." />
+  <meta property="og:title" content="Merry Christmas — A Special Gift for You" />
+  <meta property="og:description" content="Tap to unwrap your magical snowfall, glowing Christmas tree, and Santa wish experience." />
+  <title>Merry Christmas — SaklinCodes Gifts</title>
+
+  <!-- Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-viewport 3D WebGL Canvas Container -->
+  <div id="scene-container" aria-hidden="true"></div>
+
+  <!-- Subtle cinematic vignette + scene cut fade shutter -->
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div id="scene-cut-fade" class="scene-cut-fade" aria-hidden="true"></div>
+
+  <!-- Scene 6: Interactive "Open First Gift" Prompt -->
+  <div id="first-gift-prompt" class="first-gift-prompt hidden" role="dialog" aria-label="Open your first Christmas gift">
+    <div class="gift-prompt-halo" aria-hidden="true"></div>
+    <button id="btn-open-first-gift" class="first-gift-btn" type="button">
+      <span class="gift-btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13" />
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+        </svg>
+      </span>
+      <span class="gift-btn-eyebrow">A Surprise Awaits</span>
+      <span class="gift-btn-title">Open First Gift</span>
+    </button>
+  </div>
+
+  <!-- Act 4 / Scene 6: Luxury Editorial First Gift Wish Card -->
+  <main id="wish-card-wrap" class="wish-card-wrap" aria-hidden="true">
+    <article class="wish-card">
+      <div class="card-foil-frame" aria-hidden="true"></div>
+      <div class="card-corner tl" aria-hidden="true"></div>
+      <div class="card-corner tr" aria-hidden="true"></div>
+      <div class="card-corner bl" aria-hidden="true"></div>
+      <div class="card-corner br" aria-hidden="true"></div>
+
+      <!-- Left Editorial Portrait Panel (Laptop) / Top Banner (Mobile) -->
+      <figure id="wish-photo-frame" class="wish-photo-frame hidden">
+        <div class="photo-inner">
+          <img id="wish-photo-img" src="" alt="Holiday memory" loading="lazy" />
+          <div class="photo-gold-vignette" aria-hidden="true"></div>
+        </div>
+        <figcaption id="wish-photo-caption"></figcaption>
+      </figure>
+
+      <!-- Right Foil-Stamped Stationery Panel -->
+      <div class="wish-body">
+        <div class="wish-year-badge">
+          <span class="badge-line"></span>
+          <span>CHRISTMAS · <span id="wish-year">2026</span></span>
+          <span class="badge-line"></span>
+        </div>
+
+        <h2 id="wish-headline" class="wish-headline">Merry Christmas</h2>
+        <p id="wish-recipient" class="wish-recipient">My Dear Friend</p>
+
+        <div class="wish-divider" aria-hidden="true">
+          <span></span><i>◆</i><span></span>
+        </div>
+
+        <p id="wish-message" class="wish-message">
+          May this magical winter night wrap your heart in warmth, fill your home with laughter, and bless your coming year with endless joy and peace.
+        </p>
+
+        <div class="wish-footer">
+          <span class="wish-with-love" id="wish-subnote">Wishing you a sparkling holiday season</span>
+          <span class="wish-sender">— <strong id="wish-sender">SaklinCodes Gifts</strong></span>
+        </div>
+
+        <div class="wish-card-actions">
+          <button id="btn-back-to-scene" class="wish-back-btn" type="button">
+            <span aria-hidden="true">←</span>
+            <span>Back</span>
+          </button>
+          <button id="btn-open-second-gift" class="second-gift-trigger" type="button">
+            <span>Open 2nd Gift</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- 2nd Gift: Dreamy 3-Polaroid Anime Memory Gallery with Short Heartfelt Notes -->
+  <section id="second-gift-wrap" class="second-gift-wrap" aria-hidden="true" aria-label="Second Christmas gift">
+    <div class="second-gift-inner">
+      <div class="second-gift-header">
+        <span class="second-eyebrow">Second Gift</span>
+        <h2 id="second-gift-title" class="second-title">A Few Little Wishes</h2>
+      </div>
+
+      <div id="polaroid-gallery" class="polaroid-gallery"></div>
+
+      <div class="second-gift-actions">
+        <button id="btn-back-first-gift" class="second-back-btn" type="button">← Back to Wish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fallback message if WebGL is unavailable -->
+  <div id="webgl-fallback" class="webgl-fallback hidden">
+    <div class="fallback-card">
+      <h2>Merry Christmas</h2>
+      <p>Your browser could not start the 3D scene. Please open this page in Chrome, Safari, Edge, or Firefox for the full magical experience.</p>
+    </div>
+  </div>
+
+  <!-- Core Scripts (Classic global scripts: works on HTTP, HTTPS, and local file:// with zero CORS errors!) -->
+  <script src="config.js"></script>
+
+  <!-- Three.js UMD r147 with automatic cdnjs r128 fallback -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"
+    onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';document.head.appendChild(s);"
+  ></script>
+
+  <!-- Scene, Audio & Timeline modules (100% pure code — zero image assets!) -->
+  <script src="scene.js"></script>
+  <script src="scene-world.js"></script>
+  <script src="scene-santa.js"></script>
+  <script src="scene-fx.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
